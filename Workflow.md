@@ -1,3 +1,7 @@
+TODO: Elaborate on TDoA, FDoA
+
+TODO: Fix references
+
 # Orbit Determination Workflow [gsoc20-a-lp2]
 
 ## Background
