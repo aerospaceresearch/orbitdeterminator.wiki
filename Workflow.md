@@ -237,7 +237,7 @@ A simple 2D TDoA example is shown in the picture below.
 <p>
 <center>
 <p float="left">
-<img src="img/tdoa_example_2D.png" alt="2D TDoA Example" height="500"/>
+<img src="https://user-images.githubusercontent.com/57736228/82142217-af834f00-9808-11ea-9c4a-883cdd79d7d3.png" alt="2D TDoA Example" height="500"/>
 </p>
 <em>Fig. 1: 2D TDoA Example.</em>
 </center>
