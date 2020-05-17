@@ -277,7 +277,7 @@ Herrick-Gibbs initial orbit determination method calculates a velocity vector gi
 
 <center>
 <p float="left">
-<img src="img/herrick_gibbs_algo_1.png" alt="FDoA" height="300"/> 
+<img src="https://user-images.githubusercontent.com/57736228/82142268-0db03200-9809-11ea-80be-e14fc69896d7.png" alt="FDoA" height="300"/> 
 </p>
 </center>
 
