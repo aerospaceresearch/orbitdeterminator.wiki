@@ -1,0 +1,78 @@
+\documentclass{article}
+
+\usepackage{epsfig, amsmath}
+
+\usepackage[linesnumbered,ruled,vlined]{algorithm2e}
+
+\pagenumbering{gobble} 
+
+\begin{document}
+	
+	\begin{algorithm}
+		\DontPrintSemicolon
+		\KwIn{Initial state vector guess $\mathbf{x}_0$, sequence of measurements $\mathbf{Z} = \left\{\mathbf{z}_0, \mathbf{z}_1, \dots, \mathbf{z}_n\right\}$}
+		\KwOut{Estimate of the initial state vector $\mathbf{x}^*_0$}
+		
+		\begin{align*}
+			\mathbf{x}_0^* & = \mathbf{x}_0 \\
+			\Phi(t_{i-1}, t_0) &= \Phi(t_0, t_0) = I, \, \text{for } i = 0, 1, \dots, n
+		\end{align*}
+		
+		\While{not converged}{
+			%
+			\lIf{a-priori estimate exists}{
+				\begin{align*}
+					\Lambda & = \bar{P}_0^{-1}, \quad N =\bar{P}_0^{-1} x_0
+				\end{align*}
+			}
+			\lElse{
+				\begin{align*}
+					\Lambda & = 0, \quad	N = 0
+				\end{align*}
+			}
+			%
+			Integrate state vector and state transition matrix to obtain:
+			\begin{align*}
+				&\left\{ \mathbf{x}_0, \mathbf{x}_1, \dots, \mathbf{x}_n\right\} \\
+				&\left\{ \Phi(t_0, t_0), \Phi(t_1, t_0), \dots,  \Phi(t_n, t_0)\right\}
+			\end{align*}
+			Where
+			\begin{align*}
+				\dot{x} = f(\mathbf{x}, t), \quad \dot{\Phi}(t, t_0) = A_i \Phi(t,t_0), \quad A_i = \frac{\partial f(\mathbf{x})}{\partial \mathbf{x}} 
+			\end{align*}
+				
+			Project the integrated state vector onto a measurement space:
+			\begin{align*}
+				\mathbf{y}_i &= h(\mathbf{x}_i) &&\longrightarrow \left\{ \mathbf{y}_0, \mathbf{y}_1, \dots, \mathbf{y}_n\right\} \\
+				\tilde{H}_i &=\frac{\partial h(\mathbf{x})}{\partial{\mathbf{x}}} &&\longrightarrow \{\tilde{H}_0, \tilde{H}_1, \dots,  \tilde{H}_n \} \\
+				H_i & = \tilde{H}_i \Phi(t_i, t_0) && \longrightarrow \{{H}_0, {H}_1, \dots,  {H}_n \}\textbf{}
+			\end{align*}
+			
+			Accumulate observations:
+			%
+			\begin{align*}
+				\Lambda & = \Lambda + H_i^T R_i^{-1}H_i \\
+				N & = N +  H_i^T R_i^{-1}\mathbf{y}_i
+			\end{align*}
+		
+			Solve the normal equations:
+			%
+			\begin{align*}
+				\lambda\hat{x_0} & = N \\
+				P_0 & = \Lambda^{-1}
+			\end{align*}
+			
+			Update the nominal trajectory:
+			%
+			\begin{align*}
+				\mathbf{x}_0^* & = \mathbf{x}_0^* + \hat{\mathbf{x}}_0 \\
+				\bar{\mathbf{x}}_0  & = \bar{\mathbf{x}}_0 - \hat{\mathbf{x}}_0
+			\end{align*}
+		}
+	
+		\Return{$\mathbf{x}_0^*$}\;
+		\caption{{\sc Batch Estimation Algorithm}}
+		\label{algo:batch}
+	\end{algorithm}
+	
+\end{document}
