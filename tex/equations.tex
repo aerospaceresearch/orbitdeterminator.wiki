@@ -1,0 +1,101 @@
+\documentclass[letter]{article}
+%\documentclass[conference]{IEEEtran}
+
+\usepackage{amsmath, amssymb, wasysym, pgfplots, tikz, graphicx, authblk, setspace, caption, subfigure, enumitem, calc}
+
+\usepackage{cmbright}
+
+\usepackage{mathtools}
+
+\usepackage[acronym, nonumberlist]{glossaries}
+
+\usepackage[makeroom]{cancel}
+\usepackage[margin=0.8in]{geometry}
+%\usepackage{anysize}
+%\marginsize{2.5cm}{2.5cm}{2.5cm}{2.5cm} 
+\usepackage{multicol}
+\usepackage{gensymb}
+\usepackage{hyperref}
+\usepackage{ulem}
+\allowdisplaybreaks
+
+\usepackage{mathtools, cuted}
+
+\newcommand*\circled[1]{\tikz[baseline=(char.base)]{
+		\node[shape=circle,draw,inner sep=2pt] (char) {#1};}}
+
+\setlength\parindent{0pt}
+
+\DeclareMathOperator{\sign}{sign}
+
+\DeclareMathOperator{\nullspace}{null}
+
+%opening
+\title{}
+
+\author{}
+
+\date{\today}
+
+\usepackage{listings}
+\usepackage{color} %red, green, blue, yellow, cyan, magenta, black, white
+\definecolor{mygreen}{RGB}{28,172,0} % color values Red, Green, Blue
+\definecolor{mylilas}{RGB}{170,55,241}
+
+%\numberwithin{equation}{section}
+
+\usepackage{indentfirst}
+
+\DeclareMathOperator{\eig}{eig}
+\DeclareMathOperator{\eigenspace}{eigenspace}
+\DeclareMathOperator{\re}{Re}
+\DeclareMathOperator{\rot}{rot}
+
+\newcommand{\norm}[1]{\left\lVert#1\right\rVert}
+
+\begin{document}
+
+
+\section{Equations}
+
+\begin{align*}
+\mathbf{x}_s & = \begin{bmatrix} \mathbf{r} & \mathbf{\dot{r}}\end{bmatrix}^T &=& \begin{bmatrix}
+x_s & y_s & z_s & \dot{x}_s & \dot{y}_s & \dot{z}_s
+\end{bmatrix}^T\\
+\mathbf{x}_o & = \begin{bmatrix} \mathbf{o} & \mathbf{\dot{o}}\end{bmatrix}^T &=& \begin{bmatrix}
+x_o & y_o & z_o & \dot{x}_o & \dot{y}_o & \dot{z}_o
+\end{bmatrix}^T
+\end{align*}
+
+\begin{align*}
+\dot{\rho} & = (\mathbf{\dot{r}} - \mathbf{\dot{o}}) \cdot \frac{\mathbf{r} - \mathbf{o}}{\left\lVert{\mathbf{r} - \mathbf{o}}\right\rVert}
+\end{align*}
+
+\begin{align*}
+\tilde{H} & = \frac{\partial \dot{\rho}}{\partial \mathbf{x}_s} = \begin{bmatrix}
+\frac{\dot{x}_s - \dot{x}_o}{\rho} - \frac{(x_s - x_o)d}{\rho^3} & \frac{\dot{y}_s - \dot{y}_o}{\rho} - \frac{(y_s - y_o)d}{\rho^3} & \frac{\dot{z}_s - \dot{z}_o}{\rho} - \frac{(z_s - z_o)d}{\rho^3} & \frac{x_s - x_o}{\rho} & \frac{y_s - y_o}{\rho} & \frac{z_s - z_o}{\rho}
+\end{bmatrix} \\
+\rho & = \left\lVert{\mathbf{r} - \mathbf{o}}\right\rVert = \sqrt{(x_s - x_o)^2 + (y_s - y_o)^2 + (z_s - z_o)^2}\\
+d & = (\mathbf{r} - \mathbf{o}) \cdot (\dot{\mathbf{r}} - \dot{\mathbf{o}}) = (x_s - x_o)(\dot{x}_s - \dot{x}_o) + (y_s - y_o)(\dot{y}_s - \dot{y}_o) +  (z_s - z_o)(\dot{z}_s - \dot{z}_o)
+\end{align*}
+
+In case of multiple stations, the measurement are stacked:
+
+\begin{align*}
+\mathbf{z} & = \begin{bmatrix}
+z_1 \\ z_2 \\ \vdots \\ z_n
+\end{bmatrix}, \quad \tilde{H} = \frac{\partial \mathbf{z}} {\partial \mathbf{x}} = \begin{bmatrix}
+\frac{\partial z_1}{\partial \mathbf{x}} \\ \frac{\partial z_2}{\partial\mathbf{x}} \\ \vdots \\ \frac{\partial z_n}{\partial \mathbf{x}} 
+\end{bmatrix} \in \mathbb{R}^{n\times 6}
+\end{align*}
+
+\begin{align*}
+\Lambda & = \Lambda \in \mathbb{R}^{6\times n} + H_i^T  \in \mathbb{R}^{6\times 6} R_i^{-1}  \in \mathbb{R}^{6\times 6} H_i  \in \mathbb{R}^{n\times 6}\\
+N & = N \in \mathbb{R}^{6}+  H_i^T \in \mathbb{R}^{6\times n} R_i^{-1} \in \mathbb{R}^{6\times 6} \mathbf{dy}_i \in \mathbb{R}^{n}
+\end{align*}
+
+\end{document}
+
+
+
+
